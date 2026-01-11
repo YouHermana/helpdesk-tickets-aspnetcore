@@ -1,0 +1,42 @@
+﻿@model IEnumerable<HelpDeskTickets.Web.Models.Ticket>
+
+@{
+    ViewData["Title"] = "Mis tickets";
+}
+
+<h2>Mis tickets</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Crear nuevo ticket</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No tienes tickets creados aún.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Estado</th>
+                <th>Prioridad</th>
+                <th>Fecha creación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.IdTicket</td>
+                    <td>@t.Titulo</td>
+                    <td>@t.Estado</td>
+                    <td>@t.Prioridad</td>
+                    <td>@t.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,37 @@
+﻿@model IEnumerable<HelpDeskTickets.Web.Models.Ticket>
+
+@{
+    ViewData["Title"] = "Panel de tickets (Admin)";
+}
+
+<h2>Panel de tickets (Admin)</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Título</th>
+            <th>Estado</th>
+            <th>Prioridad</th>
+            <th>Fecha</th>
+            <th>Creador</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.IdTicket</td>
+                <td>@t.Titulo</td>
+                <td>@t.Estado</td>
+                <td>@t.Prioridad</td>
+                <td>@t.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@t.UsuarioCreador?.NombreCompleto</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@t.IdTicket" class="btn btn-sm btn-warning">Gestionar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

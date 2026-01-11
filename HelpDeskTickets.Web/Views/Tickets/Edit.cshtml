@@ -1,0 +1,38 @@
+﻿@model HelpDeskTickets.Web.Models.Ticket
+
+@{
+    ViewData["Title"] = "Editar ticket";
+}
+
+<h2>Editar ticket</h2>
+
+<div class="mb-3">
+    <strong>Código:</strong> @Model.IdTicket <br />
+    <strong>Título:</strong> @Model.Titulo <br />
+    <strong>Descripción:</strong> @Model.Descripcion
+</div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdTicket" />
+
+    <div class="form-group">
+        <label asp-for="Estado">Estado</label>
+        <select asp-for="Estado" class="form-control">
+            <option value="PENDIENTE">PENDIENTE</option>
+            <option value="EN_PROCESO">EN_PROCESO</option>
+            <option value="CERRADO">CERRADO</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Prioridad">Prioridad</label>
+        <select asp-for="Prioridad" class="form-control">
+            <option value="BAJA">BAJA</option>
+            <option value="MEDIA">MEDIA</option>
+            <option value="ALTA">ALTA</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Guardar cambios</button>
+    <a asp-action="Admin" class="btn btn-secondary mt-3">Volver</a>
+</form>
